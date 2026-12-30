@@ -13,17 +13,18 @@ versions follow [SemVer](https://semver.org/).
   times of 912; the v0.2.0 build crashes on the first. Nothing in Flash.exe
   calls it: its only two callers are never used themselves, and a run with
   the clock at 15 January 2025 never enters it.
-- A build with today's pcrecomp could not export: the window came up half
-  drawn and the export ended in a corrupt heap. Three static constructors and
-  four virtual functions were missing from the lift, because their first
-  bytes read as text, and a fifth virtual function was taken for an exception
-  handler. `seeds/run_seeds.json` now names them and three destructors, and
-  `run_lift.py` never takes a function named there for a handler.
+- A build with recent pcrecomp (seen with a21419f) could not export: the
+  window came up half drawn and the export ended in a corrupt heap. pcrecomp
+  took functions whose first bytes read as text for strings, and a vtable
+  for the end of an exception table, and so missed eleven functions, three
+  static constructors among them. It finds them all since pcrecomp #407 and
+  #443 (253d665). If your copy cannot export, update pcrecomp and run
+  `Setup.cmd -Force`.
 - The 30-day trial works: the window opens and the exported `.swf` matches
   the original's. The v0.2.0 build crashes in Flash's anti-debug check there.
 
 ### Changed
-- Relifted with pcrecomp main a21419f: 118,751 functions, 0 errors.
+- Relifted with pcrecomp main 253d665: 118,752 functions, 0 errors.
 
 ## [0.2.0] - 2026-11-20
 

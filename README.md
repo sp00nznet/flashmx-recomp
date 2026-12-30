@@ -55,8 +55,8 @@ the recomp is **byte-identical** to the original Flash.exe's.
 
 | | |
 |---|---|
-| Functions found (`disasm32`) | 119,800 (86.4% of the code) |
-| Lifted to C | 118,751, 0 errors |
+| Functions found (`disasm32`) | 119,813 (86.4% of the code) |
+| Lifted to C | 118,752, 0 errors |
 | Imports bound | 698, 0 unresolved |
 | Conformance (`.swf` vs the original's) | 1 of 1 identical (SHA-256 `7C908BA3…EBE81302`, no original Flash.exe running) |
 

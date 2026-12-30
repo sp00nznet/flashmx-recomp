@@ -68,9 +68,9 @@ def main():
     # (seed_from_log.py -> work/run_seeds.json). Those found in bring-up are
     # kept in seeds/run_seeds.json, which is committed: addresses only, and a
     # fresh checkout has to lift the same functions.
-    named = load_seeds(os.path.join(_HERE, 'seeds', 'run_seeds.json'))
     want = {a for a in load_seeds(os.path.join(WORK, 'seeds.json'))
-            | load_seeds(os.path.join(WORK, 'run_seeds.json')) | named
+            | load_seeds(os.path.join(WORK, 'run_seeds.json'))
+            | load_seeds(os.path.join(_HERE, 'seeds', 'run_seeds.json'))
             if cs <= a < ce} - set(byaddr)
     for a in want:
         byaddr[a] = {'address': a, 'entry_kind': 'start'}
@@ -118,10 +118,8 @@ def main():
         end, _ = true_extent(md, code, cs, a, min(a + EXTENT_REACH, ce), starts, reached=reached)
         insns, _ = linear_disassemble_function(md, code, cs, a, end, reached=reached) if end > a else ([], None)
         fr = eh32.frame(md, read, insns or head)
-        # A seed in the committed file is a function, whatever a scope table
-        # read past its end says (0x00CB1C00, in the vtable after one).
-        if fr and set(fr[0]) - named:
-            eh_at[a], eh_off[a] = set(fr[0]) - named, fr[1]
+        if fr and fr[0]:
+            eh_at[a], eh_off[a] = fr
     resume = set().union(*eh_at.values()) if eh_at else set()
     starts -= resume
     # ...and never entries of their own. disasm32 takes a scope table's
