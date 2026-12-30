@@ -16,8 +16,8 @@ document: shapes, text, two keyframes, a frame script).
    with that field masked, or round-trip it (open in the original, re-export).
 3. **Interactive use.** The window, menus and tools have only been seen. Drive
    them: draw, open/save dialogs, Test Movie (it loads the player).
-4. **The trial path.** It runs the same anti-debug code as the licensed path,
-   which now passes, so the trial should get through too. Not re-tested yet.
+4. **The licensed path again.** The build after v0.2.0 was tested in trial
+   mode only. Run the harness once more on an activated install.
 5. **Callback C++ throws.** The splash/WM_SIZE handler lets an `int` throw
    escape a window procedure. The host now ends that callback as Windows
    does. Check that nothing visible depends on it.

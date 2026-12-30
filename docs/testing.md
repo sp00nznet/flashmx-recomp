@@ -2,7 +2,7 @@
 
 The harness compares what the recomp exports against what the original
 Flash.exe exports from the same JSFL script. It runs in the throwaway VM,
-since both need the licensed install.
+since both need an installed Flash, activated or in its trial.
 
 1. `tools\vm\harness.ps1` (`-NoTrial` on a licensed install) runs the
    **original** Flash.exe on `tools\vm\make.jsfl`, which builds a document
@@ -13,7 +13,8 @@ since both need the licensed install.
 3. `py -3 tools\swf_diff.py a.swf b.swf` compares two `.swf` files tag by
    tag and names the first one that differs.
 
-Current result: 1 of 1 identical (`7C908BA3…EBE81302` from both). The `.fla`
+Current result: 1 of 1 identical (`7C908BA3…EBE81302` from both; v0.2.0 on a
+licensed install, the build after it in the trial). The `.fla`
 is not compared: it embeds a save timestamp, so any two runs differ, the
 original's included.
 

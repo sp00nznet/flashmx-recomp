@@ -5,6 +5,26 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- The date routine 0x00C88460 crashed for January of 1993, 1997 ... 2025,
+  2029: MSVC compiled a table lookup wrongly when its index was 0. pcrecomp
+  now stops that (#398). Called inside the running program for the 1st and
+  15th of each month from 1993 to 2030, it returns the right day count 912
+  times of 912; the v0.2.0 build crashes on the first. Nothing in Flash.exe
+  calls it: its only two callers are never used themselves, and a run with
+  the clock at 15 January 2025 never enters it.
+- A build with today's pcrecomp could not export: the window came up half
+  drawn and the export ended in a corrupt heap. Three static constructors and
+  four virtual functions were missing from the lift, because their first
+  bytes read as text, and a fifth virtual function was taken for an exception
+  handler. `seeds/run_seeds.json` now names them and three destructors, and
+  `run_lift.py` never takes a function named there for a handler.
+- The 30-day trial works: the window opens and the exported `.swf` matches
+  the original's. The v0.2.0 build crashes in Flash's anti-debug check there.
+
+### Changed
+- Relifted with pcrecomp main a21419f: 118,751 functions, 0 errors.
+
 ## [0.2.0] - 2026-11-20
 
 ### Added
