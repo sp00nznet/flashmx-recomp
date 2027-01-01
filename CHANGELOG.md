@@ -18,8 +18,8 @@ versions follow [SemVer](https://semver.org/).
   took functions whose first bytes read as text for strings, and a vtable
   for the end of an exception table, and so missed eleven functions, three
   static constructors among them. It finds them all since pcrecomp #407 and
-  #443 (253d665). If your copy cannot export, update pcrecomp and run
-  `Setup.cmd -Force`.
+  #443 (253d665). If your copy cannot export, run `git pull` in
+  the `pcrecomp` folder, then `Setup.cmd -Force` here.
 - The 30-day trial works: the window opens and the exported `.swf` matches
   the original's. The v0.2.0 build crashes in Flash's anti-debug check there.
 
