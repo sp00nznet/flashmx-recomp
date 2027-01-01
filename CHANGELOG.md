@@ -5,6 +5,27 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- The date routine 0x00C88460 crashed for January of 1993, 1997 ... 2025,
+  2029: MSVC compiled a table lookup wrongly when its index was 0. pcrecomp
+  now stops that (#398). Called inside the running program for the 1st and
+  15th of each month from 1993 to 2030, it returns the right day count 912
+  times of 912; the v0.2.0 build crashes on the first. Nothing in Flash.exe
+  calls it: its only two callers are never used themselves, and a run with
+  the clock at 15 January 2025 never enters it.
+- A build with recent pcrecomp (seen with a21419f) could not export: the
+  window came up half drawn and the export ended in a corrupt heap. pcrecomp
+  took functions whose first bytes read as text for strings, and a vtable
+  for the end of an exception table, and so missed eleven functions, three
+  static constructors among them. It finds them all since pcrecomp #407 and
+  #443 (253d665). If your copy cannot export, run `git pull` in
+  the `pcrecomp` folder, then `Setup.cmd -Force` here.
+- The 30-day trial works: the window opens and the exported `.swf` matches
+  the original's. The v0.2.0 build crashes in Flash's anti-debug check there.
+
+### Changed
+- Relifted with pcrecomp main 253d665: 118,752 functions, 0 errors.
+
 ## [0.2.0] - 2026-11-20
 
 ### Added
